@@ -49,15 +49,25 @@ function renderBgGrid() {
   ).join("");
 }
 
-$("bggrid") && renderBgGrid();
-$("bggrid")?.addEventListener("click", e => {
-  const b = e.target.closest("[data-scene]");
-  if (b) applyBackground(b.dataset.scene);
-});
-$("bgcustom")?.addEventListener("input", e => {
-  if (!isLightTheme()) {
-    document.documentElement.style.setProperty("--bg", e.target.value);
-    document.querySelector('meta[name="theme-color"]').content = e.target.value;
-  }
-  saveSets();
-});
+function mountBackground() {
+  $("bgcustomrow").replaceChildren(
+    h("label", { class: "row" },
+      h("span", { text: "Custom" }),
+      h("input", { type: "color", id: "bgcustom", value: sceneById(bgScene).bg })
+    )
+  );
+  renderBgGrid();
+  $("bggrid").addEventListener("click", e => {
+    const b = e.target.closest("[data-scene]");
+    if (b) applyBackground(b.dataset.scene);
+  });
+  $("bgcustom").addEventListener("input", e => {
+    if (!isLightTheme()) {
+      document.documentElement.style.setProperty("--bg", e.target.value);
+      document.querySelector('meta[name="theme-color"]').content = e.target.value;
+    }
+    saveSets();
+  });
+}
+
+mountBackground();

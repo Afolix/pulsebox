@@ -123,3 +123,23 @@ function current() {
 }
 
 function saveSets() {}
+
+function h(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k === "html") n.innerHTML = v;
+      else if (k === "on") Object.entries(v).forEach(([ev, fn]) => n.addEventListener(ev, fn));
+      else if (k === "data") Object.entries(v).forEach(([dk, dv]) => { n.dataset[dk] = dv; });
+      else n.setAttribute(k, v === true ? "" : String(v));
+    }
+  }
+  kids.flat().forEach(c => {
+    if (c == null) return;
+    n.append(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+  });
+  return n;
+}

@@ -1,20 +1,16 @@
-SLEEP_OPTS.forEach(m => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = m + " min";
-  b.onclick = () => startSleep(m * 60);
-  $("sleepgrid").appendChild(b);
-});
-const endBtn = document.createElement("button");
-endBtn.type = "button";
-endBtn.textContent = "End of track";
-endBtn.onclick = () => startSleep("end");
-$("sleepgrid").appendChild(endBtn);
-const offBtn = document.createElement("button");
-offBtn.type = "button";
-offBtn.textContent = "Turn off";
-offBtn.onclick = () => startSleep(0);
-$("sleepgrid").appendChild(offBtn);
+function mountSleep() {
+  $("sleepstatus").textContent = "Playback will stop after the time you pick.";
+  const grid = $("sleepgrid");
+  grid.replaceChildren();
+  SLEEP_OPTS.forEach(m => {
+    grid.append(h("button", { type: "button", text: m + " min", on: { click: () => startSleep(m * 60) } }));
+  });
+  grid.append(
+    h("button", { type: "button", text: "End of track", on: { click: () => startSleep("end") } }),
+    h("button", { type: "button", text: "Turn off", on: { click: () => startSleep(0) } })
+  );
+  $("sleepdlg").append(h("form", { method: "dialog" }, h("button", { class: "btn", text: "Close" })));
+}
 
 function startSleep(sec) {
   clearTimeout(sleepId);
@@ -57,3 +53,5 @@ async function doSleep() {
   $("sleepbtn").classList.remove("on");
   toast("Sleep timer ended");
 }
+
+mountSleep();

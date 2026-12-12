@@ -29,7 +29,7 @@ function loadSets() {
     paintModes();
     if (s.rate != null) {
       rateIndex = s.rate % RATES.length;
-      $("rate").textContent = String(RATES[rateIndex]).replace(/\.0$/, "") + "x";
+      paintRate();
     }
     if (s.xfadeSec != null) {
       xfadeSec = +s.xfadeSec;

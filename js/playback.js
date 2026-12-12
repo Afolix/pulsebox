@@ -239,11 +239,25 @@ function bindSeek(el) {
   };
 }
 
+function mountSeek() {
+  $("seekrow").replaceChildren(
+    h("span", { id: "cur", text: "0:00" }),
+    h("input", { type: "range", id: "seek", min: "0", max: "1000", value: "0", "aria-label": "Seek" }),
+    h("button", { type: "button", id: "durbtn", class: "time-btn" }, h("span", { id: "dur", text: "0:00" }))
+  );
+  $("miniseek").replaceChildren(
+    h("span", { id: "mcur", text: "0:00" }),
+    h("input", { type: "range", id: "mseek", min: "0", max: "1000", value: "0", "aria-label": "Seek" }),
+    h("span", { id: "mdur", text: "0:00" })
+  );
+  bindSeek($("seek"));
+  bindSeek($("mseek"));
+  $("durbtn").addEventListener("click", () => { remain = !remain; updateTimes(); });
+}
+
 wireLive(audio);
 wireLive(audio2);
-bindSeek($("seek"));
-bindSeek($("mseek"));
-$("durbtn").onclick = () => { remain = !remain; updateTimes(); };
+mountSeek();
 
 function toggleCrossfade() {
   xfadeOn = !xfadeOn;

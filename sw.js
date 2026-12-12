@@ -1,4 +1,4 @@
-const CACHE = "pulsebox-v1";
+const CACHE = "pulsebox-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -31,6 +31,7 @@ const SHELL = [
   "./js/visualizer.js",
   "./js/mini-player.js",
   "./js/sleep.js",
+  "./js/help.js",
   "./js/theme.js",
   "./js/library.js",
   "./js/app.js",
