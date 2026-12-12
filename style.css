@@ -37,6 +37,9 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 html { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+@media (display-mode: standalone) {
+  html { padding-top: env(safe-area-inset-top); }
+}
 body {
   color: var(--text);
   font-family: Sora, system-ui, sans-serif;
