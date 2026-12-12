@@ -1,4 +1,4 @@
-const CACHE = "pulsebox-v2";
+const CACHE = "pulsebox-v3";
 const SHELL = [
   "./",
   "./index.html",

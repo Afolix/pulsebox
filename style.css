@@ -11,7 +11,7 @@
   --heart: #ff4d6d;
   --on-accent: #f7f0e4;
   --sidebar: #10081c;
-  --hover: rgb(139 92 246 / .18);
+  --hover: color-mix(in srgb, var(--violet) 22%, transparent);
   --hue: 262;
   --pulse: 0;
   --side: 248px;
@@ -29,7 +29,7 @@
   --line: #e4dcf3;
   --green: #0f9f6e;
   --sidebar: #ffffff;
-  --hover: rgb(109 40 217 / .12);
+  --hover: color-mix(in srgb, var(--violet) 16%, transparent);
   --on-accent: #f7f0e4;
   color-scheme: light;
 }
@@ -54,10 +54,17 @@ button, input { font: inherit; color: var(--text); }
 button { cursor: pointer; }
 img { max-width: 100%; }
 
-.ico, [data-icon] svg, .icon-btn svg, .ic svg, .play svg, .nav svg {
+.icon-btn, .ic { color: var(--text); }
+.ico, [data-icon] { color: inherit; }
+.ico-svg, .ico svg, [data-icon] svg, .icon-btn svg, .ic svg, .play svg, .nav svg {
   width: 20px; height: 20px; display: block; overflow: visible; flex: none;
+  color: inherit; background: none;
 }
-.nav [data-icon] { width: 20px; height: 20px; display: grid; place-items: center; }
+.ico-svg.line { fill: none; stroke: currentColor; }
+.ico-svg.fill { fill: currentColor; stroke: none; }
+.ico-svg.line .ico-fill { fill: currentColor; stroke: none; }
+.ico-svg.line .swatch { stroke: none; }
+.nav [data-icon] { width: 20px; height: 20px; display: grid; place-items: center; color: inherit; }
 .ic.big svg, #playicon svg { width: 28px; height: 28px; }
 .play svg { width: 22px; height: 22px; }
 
@@ -253,14 +260,10 @@ img { max-width: 100%; }
   appearance: none;
   -webkit-tap-highlight-color: transparent;
 }
-.icon-btn svg { color: inherit; }
+.icon-btn svg { color: inherit; background: none; }
 .icon-btn.heart.on, .heart.on { color: var(--heart); }
 .icon-btn.on, .icon-btn.ghost.on, .ic.ghost.on { color: var(--green); }
-#themebtn {
-  border-color: var(--line);
-  background: var(--card);
-  color: var(--text);
-}
+.play { color: #041015; }
 
 .topbar .menu {
   display: none;
@@ -281,10 +284,10 @@ img { max-width: 100%; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .icon-btn:hover { background: var(--hover); }
+  .icon-btn:hover { background: var(--hover); color: var(--text); }
   .icon-btn.on:hover { color: var(--green); }
   .icon-btn.heart.on:hover { color: var(--heart); }
-  #themebtn:hover { background: var(--card); color: var(--text); }
+  .topbar .menu:hover { color: var(--on-accent); }
   .topbar .menu:hover,
   .topbar .menu:focus-visible {
     background: color-mix(in srgb, var(--violet) 78%, #fff);
